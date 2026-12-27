@@ -1,3 +1,308 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#141414" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/film.svg">
+    <title>🎬 CineSearch TV</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+    
+    <link rel="stylesheet" href="styleCell.css?v=20261227">
+    <link rel="stylesheet" href="tv.css?v=20261227">
+    <link rel="stylesheet" href="adblock.css?v=20261227">
+    <link rel="stylesheet" href="netflix-theme.css?v=20261227">
+    <script>
+        try {
+            if (localStorage.getItem('cinesearch:holidayEffects') === 'off') {
+                document.documentElement.classList.add('holiday-effects-off');
+            }
+        } catch (e) { /* localStorage non disponibile */ }
+    </script>
+</head>
+<body>
+    <header id="mobile-header">
+        <div class="mobile-logo" id="mobile-logo">
+            <i class="fas fa-film"></i>
+            <span>CineSearch</span>
+        </div>
+        
+        <div class="header-search">
+            <input type="search" id="mobile-search" enterkeyhint="search" placeholder="🔍 Cerca film, serie TV..." aria-label="Cerca film e serie TV" />
+        </div>
+
+        <div class="mobile-header-actions">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Apri menu" aria-controls="mobile-sidebar" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <button class="mobile-preferiti" type="button" onclick="showPreferitiMobile(); return false;" aria-label="Apri i tuoi preferiti">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <span id="mobile-preferiti-count">0</span>
+        </button>
+        </div>
+    </header>
+    
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+        <div class="mobile-sidebar" id="mobile-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-film"></i>
+                    <span>CineSearch</span>
+                </div>
+                <button class="close-sidebar" id="close-sidebar" type="button" aria-label="Chiudi menu">✕</button>
+            </div>
+            
+            <div class="sidebar-content">
+                <nav class="mobile-nav">
+                    <a href="#" class="nav-item" onclick="showHomeMobile(); return false;">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" class="nav-item" onclick="showAllMoviesMobile(); return false;">
+                        <i class="fas fa-film"></i> Tutti i Film
+                    </a>
+                    <a href="#" class="nav-item" onclick="showAllTVMobile(); return false;">
+                        <i class="fas fa-tv"></i> Tutte le Serie
+                    </a>
+                    <a href="#" class="nav-item" onclick="showCategoriesMobile(); return false;">
+                        <i class="fas fa-list"></i> Categorie
+                    </a>
+                    <a href="#" class="nav-item" onclick="showContinuaMobile(); return false;">
+                        <i class="fas fa-play-circle"></i> Continua a guardare
+                    </a>
+                    <a href="#" class="nav-item" onclick="showPreferitiMobile(); return false;">
+                        <i class="fas fa-star"></i> Preferiti
+                        <span class="fav-badge" id="mobile-fav-count">0</span>
+                    </a>
+                </nav>
+                
+                <div class="sidebar-settings">
+                    <label class="switch-row" for="holiday-effects-toggle">
+                        <span class="switch-text">
+                            <i class="fas fa-snowflake" aria-hidden="true"></i>
+                            Tema ed effetti delle feste
+                        </span>
+                        <input type="checkbox" id="holiday-effects-toggle" class="switch-input" role="switch" checked>
+                        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    </label>
+                </div>
+
+                <div class="mobile-user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Ospite</span>
+                        <span class="user-status">Profilo ospite</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <main id="mobile-main">
+        <section id="mobile-home" class="mobile-section active">
+            <div class="mobile-hero">
+                <h1>CineSearch</h1>
+                <p>Film e Serie TV sempre con te</p>
+            </div>
+            
+            <div class="mobile-quick-nav">
+                <button class="mobile-nav-btn" onclick="showAllMoviesMobile(); return false;">
+                    <i class="fas fa-film"></i>
+                    <span>Film</span>
+                </button>
+                <button class="mobile-nav-btn" onclick="showAllTVMobile(); return false;">
+                    <i class="fas fa-tv"></i>
+                    <span>Serie TV</span>
+                </button>
+                <button class="mobile-nav-btn" onclick="showCategoriesMobile(); return false;">
+                    <i class="fas fa-list"></i>
+                    <span>Categorie</span>
+                </button>
+                <button class="mobile-nav-btn" onclick="showPreferitiMobile(); return false;">
+                    <i class="fas fa-star"></i>
+                    <span>Preferiti</span>
+                </button>
+            </div>
+            
+            <div class="mobile-section-title"><h2>🔥 Trending</h2></div>
+            <div class="mobile-carousel-container"><div class="mobile-carousel" id="mobile-trending-carousel"></div></div>
+            
+            <div class="mobile-section-title" id="mobile-holiday-title"><h2>🎄 Per le feste</h2></div>
+            <div class="mobile-carousel-container" id="mobile-holiday-container"><div class="mobile-carousel" id="mobile-holiday-carousel"></div></div>
+
+            <div class="mobile-section-title"><h2>🎬 Ultimi Film</h2></div>
+            <div class="mobile-carousel-container"><div class="mobile-carousel" id="mobile-nowPlaying-carousel"></div></div>
+            
+            <div class="mobile-section-title"><h2>📺 Ultime Serie</h2></div>
+            <div class="mobile-carousel-container"><div class="mobile-carousel" id="mobile-onTheAir-carousel"></div></div>
+        </section>
+        
+        <section id="mobile-allMovies" class="mobile-section">
+            <div class="mobile-page-header">
+                <button class="mobile-back-btn" onclick="showHomeMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
+                <h2>Tutti i Film</h2>
+            </div>
+            <button class="mobile-filter-toggle" id="mobile-movie-filter-toggle" type="button" aria-controls="mobile-movie-filters" aria-expanded="false" onclick="toggleMobileFilters('mobile-movie-filter-toggle', 'mobile-movie-filters')">
+                <i class="fas fa-sliders" aria-hidden="true"></i>
+                <span>Filtri</span>
+                <i class="fas fa-chevron-down mobile-filter-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="mobile-filters" id="mobile-movie-filters" role="region" aria-label="Filtri film" hidden>
+                <div class="filter-item"><label for="mobile-movie-min-year">Anno da</label><input type="number" id="mobile-movie-min-year" min="1888" inputmode="numeric" placeholder="Es. 2000" /></div>
+                <div class="filter-item"><label for="mobile-movie-max-year">Anno a</label><input type="number" id="mobile-movie-max-year" min="1888" inputmode="numeric" placeholder="Es. 2026" /></div>
+                <div class="filter-item"><label for="mobile-movie-genre">Genere</label><select id="mobile-movie-genre"><option value="">Tutti i generi</option><option value="28">Azione</option><option value="12">Avventura</option><option value="16">Animazione</option><option value="35">Commedia</option><option value="80">Crime</option><option value="99">Documentario</option><option value="18">Dramma</option><option value="10751">Famiglia</option><option value="14">Fantasy</option><option value="36">Storico</option><option value="27">Horror</option><option value="10402">Musical</option><option value="9648">Mistero</option><option value="10749">Romantico</option><option value="878">Fantascienza</option><option value="10770">Film TV</option><option value="53">Thriller</option><option value="10752">Guerra</option><option value="37">Western</option></select></div>
+                <div class="filter-item"><label for="mobile-movie-rating">Valutazione</label><select id="mobile-movie-rating"><option value="">Qualsiasi</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option></select></div>
+                <div class="filter-actions"><button class="filter-btn" type="button" onclick="applyMovieFilterMobile()">Applica</button><button class="filter-reset-btn" type="button" onclick="resetMovieFilterMobile()">Azzera</button></div>
+            </div>
+            <div class="mobile-grid" id="mobile-allMovies-grid"></div>
+            <div class="mobile-pagination">
+                <button class="mobile-page-btn" id="mobile-movie-prev" onclick="prevMoviePageMobile()">←</button>
+                <span class="mobile-page-info" id="mobile-movie-page">Pag. 1</span>
+                <button class="mobile-page-btn" id="mobile-movie-next" onclick="nextMoviePageMobile()">→</button>
+            </div>
+        </section>
+
+        <section id="mobile-allTV" class="mobile-section">
+            <div class="mobile-page-header">
+                <button class="mobile-back-btn" onclick="showHomeMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
+                <h2>Tutte le Serie TV</h2>
+            </div>
+            <button class="mobile-filter-toggle" id="mobile-tv-filter-toggle" type="button" aria-controls="mobile-tv-filters" aria-expanded="false" onclick="toggleMobileFilters('mobile-tv-filter-toggle', 'mobile-tv-filters')">
+                <i class="fas fa-sliders" aria-hidden="true"></i>
+                <span>Filtri</span>
+                <i class="fas fa-chevron-down mobile-filter-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="mobile-filters" id="mobile-tv-filters" role="region" aria-label="Filtri serie TV" hidden>
+                <div class="filter-item"><label for="mobile-tv-min-year">Anno da</label><input type="number" id="mobile-tv-min-year" min="1888" inputmode="numeric" placeholder="Es. 2000" /></div>
+                <div class="filter-item"><label for="mobile-tv-max-year">Anno a</label><input type="number" id="mobile-tv-max-year" min="1888" inputmode="numeric" placeholder="Es. 2026" /></div>
+                <div class="filter-item"><label for="mobile-tv-genre">Genere</label><select id="mobile-tv-genre"><option value="">Tutti i generi</option><option value="10759">Azione e avventura</option><option value="16">Animazione</option><option value="35">Commedia</option><option value="80">Crime</option><option value="99">Documentario</option><option value="18">Dramma</option><option value="10751">Famiglia</option><option value="10762">Bambini</option><option value="9648">Mistero</option><option value="10763">News</option><option value="10764">Reality</option><option value="10765">Fantascienza e fantasy</option><option value="10766">Soap</option><option value="10767">Talk</option><option value="10768">Guerra e politica</option><option value="37">Western</option></select></div>
+                <div class="filter-item"><label for="mobile-tv-rating">Valutazione</label><select id="mobile-tv-rating"><option value="">Qualsiasi</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option></select></div>
+                <div class="filter-actions"><button class="filter-btn" type="button" onclick="applyTVFilterMobile()">Applica</button><button class="filter-reset-btn" type="button" onclick="resetTVFilterMobile()">Azzera</button></div>
+            </div>
+            <div class="mobile-grid" id="mobile-allTV-grid"></div>
+            <div class="mobile-pagination">
+                <button class="mobile-page-btn" id="mobile-tv-prev" onclick="prevTVPageMobile()">←</button>
+                <span class="mobile-page-info" id="mobile-tv-page">Pag. 1</span>
+                <button class="mobile-page-btn" id="mobile-tv-next" onclick="nextTVPageMobile()">→</button>
+            </div>
+        </section>
+
+        <section id="mobile-categories" class="mobile-section">
+            <div class="mobile-page-header">
+                <button class="mobile-back-btn" onclick="showHomeMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
+                <h2>Categorie</h2>
+            </div>
+            <div class="mobile-categories-grid" id="mobile-categories-grid"></div>
+        </section>
+
+        <section id="mobile-preferiti" class="mobile-section">
+            <div class="mobile-page-header">
+                <button class="mobile-back-btn" onclick="showHomeMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
+                <h2>I tuoi Preferiti</h2>
+            </div>
+            <div class="mobile-preferiti-list" id="mobile-preferiti-list">
+                <div class="empty-state" id="mobile-empty-preferiti">
+                    <i class="fas fa-star"></i>
+                    <p>Nessun preferito ancora</p>
+                    <p>Aggiungi contenuti ai preferiti per vederli qui</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mobile-continua" class="mobile-section">
+            <div class="mobile-page-header">
+                <button class="mobile-back-btn" onclick="showHomeMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
+                <h2>Continua a guardare</h2>
+            </div>
+            <div class="mobile-grid" id="mobile-continua-grid"></div>
+            <div class="empty-state" id="mobile-empty-continua" style="display:none">
+                <i class="fas fa-play-circle"></i>
+                <p>Nessun contenuto in corso</p>
+                <p>Inizia a guardare qualcosa per vederlo qui</p>
+            </div>
+        </section>
+
+        <section id="mobile-player" class="mobile-section">
+            <div class="mobile-player-header">
+                <h2 id="mobile-player-title"></h2>
+                <button class="mobile-player-close" type="button" onclick="closePlayerMobile()" aria-label="Chiudi player">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                    <span>Chiudi</span>
+                </button>
+            </div>
+            <div class="mobile-video-container">
+                <div class="player-click-overlay" id="player-overlay">
+                    <a class="activate-player-btn" id="mobile-play-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Avvia riproduzione">▶</a>
+                </div>
+                <div id="player-mount"></div>
+            </div>
+            <div class="mobile-player-info">
+                <div id="mobile-player-meta"></div>
+                <div id="mobile-player-tags" class="player-tags"></div>
+                <div id="mobile-player-guide" class="player-guide" hidden></div>
+                <div id="mobile-player-overview"></div>
+            </div>
+            <div class="mobile-episode-selector" id="mobile-episode-selector">
+                <div class="season-selector-mobile">
+                    <div id="mobile-season-pills" class="season-pills" role="tablist" aria-label="Stagioni"></div>
+                    <select id="mobile-season-select" aria-hidden="true" tabindex="-1"></select>
+                </div>
+                <div class="episodes-list-mobile" id="mobile-episodes-list"></div>
+            </div>
+        </section>
+
+        <section id="mobile-results" class="mobile-section">
+            <div class="mobile-page-header">
+                <button class="mobile-back-btn" onclick="showHomeMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
+                <h2>Risultati Ricerca</h2>
+            </div>
+            <div class="mobile-grid" id="mobile-results-grid"></div>
+        </section>
+
+        <section id="mobile-category-results" class="mobile-section">
+            <div class="mobile-page-header">
+                <button class="mobile-back-btn" onclick="showCategoriesMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
+                <h2 id="mobile-category-title">Categoria</h2>
+            </div>
+            <div class="mobile-grid" id="mobile-category-grid"></div>
+        </section>
+    </main>
+
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="bottom-nav-item active" onclick="showHomeMobile(); return false;">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showAllMoviesMobile(); return false;">
+            <i class="fas fa-film"></i>
+            <span>Film</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showAllTVMobile(); return false;">
+            <i class="fas fa-tv"></i>
+            <span>Serie</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showPreferitiMobile(); return false;">
+            <i class="fas fa-star"></i>
+            <span>Preferiti</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showCategoriesMobile(); return false;">
+            <i class="fas fa-list"></i>
+            <span>Categorie</span>
+        </a>
+    </nav>
+    
+    <footer class="mobile-footer">
+        <p>CineSearch v.7.1.2 &middot; 17/12/2026</p>
+        <p>© 2026 Copyright CineSearch</p>
+    </footer>
+    
 <script src="mobile-ui.js?v=20261227"></script>
 <script src="mobile-card.js?v=20261227"></script>
 <script src="mobile-api.js?v=20261227"></script>
@@ -8,4 +313,5 @@
 <script src="mobile-continua.js?v=20261227"></script>
 <script src="tv-nav.js?v=20261227"></script>
 <script src="adblock.js?v=20261227"></script>
-<script src="debug.js?v=20261227"></script>
+</body>
+</html>
