@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#141414" />
+    <meta name="theme-color" content="#0b0a10" />
     <meta name="color-scheme" content="dark" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/film.svg">
@@ -12,10 +12,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
     
-    <link rel="stylesheet" href="styleCell.css?v=20261227">
-    <link rel="stylesheet" href="tv.css?v=20261227">
-    <link rel="stylesheet" href="adblock.css?v=20261227">
-    <link rel="stylesheet" href="netflix-theme.css?v=20261227">
+    <link rel="stylesheet" href="styleCell.css?v=20261217p">
+    <link rel="stylesheet" href="tv.css?v=20261217p">
+    <link rel="stylesheet" href="adblock.css?v=20261217p">
     <script>
         try {
             if (localStorage.getItem('cinesearch:holidayEffects') === 'off') {
@@ -72,9 +71,6 @@
                     </a>
                     <a href="#" class="nav-item" onclick="showCategoriesMobile(); return false;">
                         <i class="fas fa-list"></i> Categorie
-                    </a>
-                    <a href="#" class="nav-item" onclick="showContinuaMobile(); return false;">
-                        <i class="fas fa-play-circle"></i> Continua a guardare
                     </a>
                     <a href="#" class="nav-item" onclick="showPreferitiMobile(); return false;">
                         <i class="fas fa-star"></i> Preferiti
@@ -216,19 +212,6 @@
             </div>
         </section>
 
-        <section id="mobile-continua" class="mobile-section">
-            <div class="mobile-page-header">
-                <button class="mobile-back-btn" onclick="showHomeMobile(); return false;"><i class="fas fa-arrow-left"></i></button>
-                <h2>Continua a guardare</h2>
-            </div>
-            <div class="mobile-grid" id="mobile-continua-grid"></div>
-            <div class="empty-state" id="mobile-empty-continua" style="display:none">
-                <i class="fas fa-play-circle"></i>
-                <p>Nessun contenuto in corso</p>
-                <p>Inizia a guardare qualcosa per vederlo qui</p>
-            </div>
-        </section>
-
         <section id="mobile-player" class="mobile-section">
             <div class="mobile-player-header">
                 <h2 id="mobile-player-title"></h2>
@@ -303,15 +286,14 @@
         <p>© 2026 Copyright CineSearch</p>
     </footer>
     
-<script src="mobile-ui.js?v=20261227"></script>
-<script src="mobile-card.js?v=20261227"></script>
-<script src="mobile-api.js?v=20261227"></script>
-<script src="mobile-storage.js?v=20261227"></script>
-<script src="mobile-content.js?v=20261227"></script>
-<script src="mobile-player.js?v=20261227"></script>
-<script src="mobile-main.js?v=20261227"></script>
-<script src="mobile-continua.js?v=20261227"></script>
-<script src="tv-nav.js?v=20261227"></script>
-<script src="adblock.js?v=20261227"></script>
+<script src="mobile-ui.js?v=20261217p"></script>
+<script src="mobile-card.js?v=20261217p"></script>
+<script src="mobile-api.js?v=20261217p"></script>
+<script src="mobile-storage.js?v=20261217p"></script>
+<script src="mobile-content.js?v=20261217p"></script>
+<script src="mobile-player.js?v=20261217p"></script>
+<script src="mobile-main.js?v=20261217p"></script>
+<script src="tv-nav.js?v=20261217p"></script>
+<script src="adblock.js?v=20261217p"></script>
 </body>
 </html>
