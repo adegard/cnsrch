@@ -1,0 +1,13 @@
+/* adblock.css — hide common ad containers */
+.ad, .ads, .advertisement, .ad-banner, .ad-container, .ad-slot,
+.banner-ad, .popup-ad, .video-ad, .preroll-ad, .midroll-ad,
+[id^="ad-"], [id^="ads-"], [class*="advert"], [class*="sponsor"],
+iframe[src*="doubleclick"], iframe[src*="googlesyndication"],
+iframe[src*="adservice"], .sponsor-banner, .promo-banner {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}

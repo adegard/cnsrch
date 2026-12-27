@@ -1,0 +1,3 @@
+/* Disable snow/holiday particles */
+.holiday-particles { display: none !important; }
+.holiday-hat { display: none !important; }
