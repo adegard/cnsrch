@@ -1,0 +1,118 @@
+/* Netflix dark theme override */
+:root {
+  --cs-bg: #141414;
+  --cs-surface: #181818;
+  --cs-raised: #222222;
+  --cs-hover: #2a2a2a;
+  --cs-violet: #e50914;
+  --cs-violet-light: #ff3b3b;
+  --cs-violet-soft: rgba(229, 9, 20, 0.15);
+  --cs-violet-rgb: 229, 9, 20;
+  --cs-main-rgb: 229, 9, 20;
+  --hol-hero-a: #1a1a1a;
+  --hol-hero-b: #0a0a0a;
+  --hol-btn-a: #e50914;
+  --hol-btn-b: #b20710;
+}
+
+body {
+  background: #141414 !important;
+}
+
+.mobile-hero {
+  background: linear-gradient(180deg, #1a1a1a 0%, #141414 100%) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mobile-card {
+  background: #181818 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.mobile-card:hover {
+  border-color: #e50914 !important;
+  transform: scale(1.03) !important;
+}
+
+.mobile-bottom-nav,
+#mobile-header {
+  background: #141414 !important;
+  border-color: #2a2a2a !important;
+}
+
+.mobile-nav-btn {
+  background: #181818 !important;
+  border-color: #2a2a2a !important;
+}
+
+.mobile-nav-btn:hover {
+  border-color: #e50914 !important;
+  background: #222222 !important;
+}
+
+.filter-actions .filter-btn,
+.filter-btn,
+.season-pill.active,
+.activate-player-btn,
+.mobile-episode-item .mobile-control-btn.episode-play {
+  background: linear-gradient(135deg, #e50914, #b20710) !important;
+}
+
+.mobile-logo,
+.sidebar-logo {
+  color: #e50914 !important;
+}
+
+.mobile-logo i,
+.sidebar-logo i {
+  color: #e50914 !important;
+}
+
+.nav-item i {
+  color: #e50914 !important;
+}
+
+.mobile-section-title h2 {
+  color: #ffffff !important;
+}
+
+.mobile-card-title {
+  color: #ffffff !important;
+}
+
+.bottom-nav-item.active {
+  color: #e50914 !important;
+  background: rgba(229, 9, 20, 0.15) !important;
+}
+
+#mobile-sidebar {
+  background: #0a0a0a !important;
+  border-right: 1px solid #2a2a2a !important;
+}
+
+.mobile-filters {
+  background: #181818 !important;
+  border-color: #2a2a2a !important;
+}
+
+.mobile-pagination {
+  background: #181818 !important;
+  border-color: #2a2a2a !important;
+}
+
+.mobile-page-btn {
+  background: rgba(229, 9, 20, 0.15) !important;
+  border-color: rgba(229, 9, 20, 0.3) !important;
+  color: #e50914 !important;
+}
+
+.mobile-quick-nav {
+  gap: 12px !important;
+}
+
+/* Hide holiday hat and particles */
+.holiday-hat,
+.holiday-particles {
+  display: none !important;
+}
