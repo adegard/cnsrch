@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
     cleanupExpiredStorage();
     // La navigazione si inizializza subito; i dati vengono caricati in background.
     loadMobileHomeData();
-    loadHolidayMobile();
+    setTimeout(loadHolidayMobile, 100);
     const style = document.createElement('style');
     style.textContent = '@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}';
     document.head.appendChild(style);
