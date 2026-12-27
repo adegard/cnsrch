@@ -1,11 +1,17 @@
 // mobile-main.js - File principale che collega tutto
+const HOLIDAYS = [
+    { name: 'Capodanno', emoji: '🎆', month: 1, day: 1, keyword: 'new year', theme: { main: '#a67c00', light: '#ffe08a', soft: 'rgba(166,124,0,.16)', heroA: '#4f3b06', heroB: '#33270a', btnA: '#c49a1a', btnB: '#7d6008' } },
+    { name: 'San Valentino', emoji: '💘', month: 2, day: 14, keyword: 'valentine', theme: { main: '#c2185b', light: '#ffa6c9', soft: 'rgba(194,24,91,.16)', heroA: '#6e0f35', heroB: '#4a0c24', btnA: '#d81b60', btnB: '#8e1247' } },
+    { name: 'Halloween', emoji: '🎃', month: 10, day: 31, keyword: 'halloween', theme: { main: '#d9661a', light: '#ffc08a', soft: 'rgba(217,102,26,.16)', heroA: '#5a2a0b', heroB: '#3a1c0a', btnA: '#e07a2c', btnB: '#a4501a' } },
+    { name: 'Natale', emoji: '🎄', month: 12, day: 25, keyword: 'christmas', theme: { main: '#b3261e', light: '#ffb4a9', soft: 'rgba(179,38,30,.16)', heroA: '#5c1310', heroB: '#3b0d0b', btnA: '#c8302a', btnB: '#8a1d18' } }
+];
 
 document.addEventListener('DOMContentLoaded', function() {
     initMobileUI();
     cleanupExpiredStorage();
     // La navigazione si inizializza subito; i dati vengono caricati in background.
     loadMobileHomeData();
-    setTimeout(loadHolidayMobile, 100);
+    loadHolidayMobile();
     const style = document.createElement('style');
     style.textContent = '@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}';
     document.head.appendChild(style);
@@ -60,12 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ============ PER LE FESTE ============
 // Festività principali: data fissa e parola chiave TMDB da cercare.
-const HOLIDAYS = [
-    { name: 'Capodanno', emoji: '🎆', month: 1, day: 1, keyword: 'new year', theme: { main: '#a67c00', light: '#ffe08a', soft: 'rgba(166,124,0,.16)', heroA: '#4f3b06', heroB: '#33270a', btnA: '#c49a1a', btnB: '#7d6008' } },
-    { name: 'San Valentino', emoji: '💘', month: 2, day: 14, keyword: 'valentine', theme: { main: '#c2185b', light: '#ffa6c9', soft: 'rgba(194,24,91,.16)', heroA: '#6e0f35', heroB: '#4a0c24', btnA: '#d81b60', btnB: '#8e1247' } },
-    { name: 'Halloween', emoji: '🎃', month: 10, day: 31, keyword: 'halloween', theme: { main: '#d9661a', light: '#ffc08a', soft: 'rgba(217,102,26,.16)', heroA: '#5a2a0b', heroB: '#3a1c0a', btnA: '#e07a2c', btnB: '#a4501a' } },
-    { name: 'Natale', emoji: '🎄', month: 12, day: 25, keyword: 'christmas', theme: { main: '#b3261e', light: '#ffb4a9', soft: 'rgba(179,38,30,.16)', heroA: '#5c1310', heroB: '#3b0d0b', btnA: '#c8302a', btnB: '#8a1d18' } }
-];
 
 function nextHolidayMobile(now = new Date()) {
     const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
